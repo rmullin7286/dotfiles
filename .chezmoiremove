@@ -1,0 +1,3 @@
+# Files chezmoi should delete from target machines
+.config/hypr/machine.lua
+.config/hypr/monitors.lua

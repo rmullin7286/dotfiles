@@ -11,8 +11,21 @@
 ---- MONITORS ----
 ------------------
 
--- Monitors and other per-machine settings (rendered by chezmoi from machine.lua.tmpl)
-local machine = require("machine")
+-- Monitors and other per-machine settings live in hosts/<hostname>.lua.
+-- Hostnames without their own file fall back to hosts/desktop.lua.
+local function hostname()
+    local f = io.open("/etc/hostname")
+    if not f then return "" end
+    local name = f:read("l") or ""
+    f:close()
+    return name
+end
+
+local host_module = "hosts." .. hostname()
+if not package.searchpath(host_module, package.path) then
+    host_module = "hosts.desktop"
+end
+local machine = require(host_module)
 
 
 ---------------------
@@ -37,7 +50,7 @@ hl.on("hyprland.start", function()
     -- hl.exec_cmd("hypridle")
     hl.exec_cmd("udiskie")
 
-    -- Machine-specific startup commands from machine.lua
+    -- Machine-specific startup commands from hosts/<hostname>.lua
     for _, cmd in ipairs(machine.autostart or {}) do
         hl.exec_cmd(cmd)
     end
