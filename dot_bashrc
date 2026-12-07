@@ -16,6 +16,9 @@ alias myip="ip addr show"
 alias clauded="claude --dangerously-skip-permissions"
 alias update="yay -Syu --noconfirm --sudoloop"
 
+# Secrets kept out of the dotfiles repo (e.g. ANTHROPIC_API_KEY)
+[[ -f $HOME/.config/secrets/anthropic.sh ]] && . "$HOME/.config/secrets/anthropic.sh"
+
 # Initialize Starship prompt
 eval "$(starship init bash)"
 

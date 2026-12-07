@@ -1,0 +1,10 @@
+# Rendered by chezmoi: picks the wallpaper for the current hostname.
+wallpaper {
+    monitor =
+{{- if eq .chezmoi.hostname "ryans-mac" }}
+    path = ~/Pictures/wallpaper.jpg
+{{- else }}
+    path = ~/Pictures/wallpapers/eva-wallpaper.jpg
+{{- end }}
+    fit_mode = cover
+}

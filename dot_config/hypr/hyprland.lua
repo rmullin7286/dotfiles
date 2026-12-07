@@ -11,7 +11,8 @@
 ---- MONITORS ----
 ------------------
 
-require("monitors")
+-- Monitors and other per-machine settings (rendered by chezmoi from machine.lua.tmpl)
+local machine = require("machine")
 
 
 ---------------------
@@ -33,11 +34,13 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waybar")
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("dunst")
-    -- Creates HEADLESS-1 for Sunshine. No hl.* equivalent yet.
-    hl.exec_cmd("hyprctl output create headless")
-    hl.exec_cmd("sunshine")
     -- hl.exec_cmd("hypridle")
     hl.exec_cmd("udiskie")
+
+    -- Machine-specific startup commands from machine.lua
+    for _, cmd in ipairs(machine.autostart or {}) do
+        hl.exec_cmd(cmd)
+    end
 end)
 
 
