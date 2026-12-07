@@ -12,9 +12,25 @@
         "idle_inhibitor",
         "pulseaudio",
         "network",
+{{- if eq .chezmoi.hostname "ryans-mac" }}
+        "battery",
+{{- end }}
         "clock",
         "tray"
     ],
+{{- if eq .chezmoi.hostname "ryans-mac" }}
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% \uf0e7",
+        "format-plugged": "{capacity}% \uf1e6",
+        "format-icons": ["\uf244", "\uf243", "\uf242", "\uf241", "\uf240"],
+        "tooltip-format": "{timeTo}"
+    },
+{{- end }}
     "idle_inhibitor": {
         "format": "{icon}",
         "format-icons": {
