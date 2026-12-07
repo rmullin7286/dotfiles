@@ -112,13 +112,18 @@ hl.config({
 -- `bezier = name, x0, y0, x1, y1` is now hl.curve with a points table.
 hl.curve("myBezier", { type = "bezier", points = { { 0.10, 0.9 }, { 0.1, 1.05 } } })
 
+-- macOS-style spring: damping ratio = damping / (2 * sqrt(stiffness * mass)) ~= 0.95,
+-- so it eases in smoothly with almost no bounce. Raise stiffness for a faster
+-- settle; lower damping for more bounce.
+hl.curve("macos", { type = "spring", mass = 1, stiffness = 100, damping = 19 })
+
 -- `animation = leaf, onoff, speed, curve, style` is now a table.
 hl.animation({ leaf = "windows",     enabled = true, speed = 5,  bezier = "myBezier" })
 hl.animation({ leaf = "windowsOut",  enabled = true, speed = 5,  bezier = "default", style = "popin 80%" })
 hl.animation({ leaf = "border",      enabled = true, speed = 10, bezier = "default" })
 hl.animation({ leaf = "borderangle", enabled = true, speed = 8,  bezier = "default" })
 hl.animation({ leaf = "fade",        enabled = true, speed = 7,  bezier = "default" })
-hl.animation({ leaf = "workspaces",  enabled = true, speed = 6,  bezier = "default" })
+hl.animation({ leaf = "workspaces",  enabled = true, speed = 6,  spring = "macos", style = "slide" })
 
 -- https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/
 hl.config({
@@ -164,6 +169,22 @@ hl.config({
         touchpad = {
             natural_scroll = false,
         },
+    },
+})
+
+-- Three-finger horizontal swipe on a touchpad switches workspaces.
+-- https://wiki.hypr.land/Configuring/Advanced-and-Cool/Gestures/
+hl.gesture({
+    fingers   = 3,
+    direction = "horizontal",
+    action    = "workspace",
+})
+
+hl.config({
+    gestures = {
+        -- Touchpad travel (px) for a full workspace switch. The default (300)
+        -- makes the screen outrun your fingers; higher feels closer to macOS.
+        workspace_swipe_distance = 700,
     },
 })
 
