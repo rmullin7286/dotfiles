@@ -14,6 +14,7 @@ alias background="feh --bg-scale"
 alias bluetooth="bluetuith"
 alias myip="ip addr show"
 alias clauded="claude --dangerously-skip-permissions"
+alias update="yay -Syu --noconfirm --sudoloop"
 
 # Initialize Starship prompt
 eval "$(starship init bash)"

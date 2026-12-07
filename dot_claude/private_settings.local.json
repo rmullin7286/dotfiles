@@ -5,7 +5,20 @@
       "WebFetch(domain:wiki.hypr.land)",
       "Bash(dmesg:*)",
       "Bash(sudo dmesg:*)",
-      "Bash(sudo modprobe:*)"
+      "Bash(sudo modprobe:*)",
+      "Bash(pacman -Qi:*)",
+      "Bash(yay -Qi:*)",
+      "Bash(pacman -Qm:*)",
+      "Bash(pacman -Ss:*)",
+      "Bash(pactree:*)",
+      "Bash(pacman -Sl:*)",
+      "Bash(yay -Ss:*)",
+      "Bash(pgrep:*)",
+      "Bash(echo:*)",
+      "Bash(journalctl:*)",
+      "Bash(timeout 3 waybar:*)",
+      "Bash(lsusb)",
+      "Read(//dev/**)"
     ]
   }
 }
