@@ -14,7 +14,7 @@ alias background="feh --bg-scale"
 alias bluetooth="bluetuith"
 alias myip="ip addr show"
 alias clauded="claude --dangerously-skip-permissions"
-alias update="yay -Syu --noconfirm --sudoloop"
+alias update="paru -Syu --noconfirm --sudoloop"
 
 # Secrets kept out of the dotfiles repo (e.g. ANTHROPIC_API_KEY)
 [[ -f $HOME/.config/secrets/anthropic.sh ]] && . "$HOME/.config/secrets/anthropic.sh"
@@ -33,7 +33,5 @@ export HISTSIZE=100000
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
-
-[ -f "/home/ryan/.ghcup/env" ] && . "/home/ryan/.ghcup/env" # ghcup-env
 
 export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
