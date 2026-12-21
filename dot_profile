@@ -5,4 +5,5 @@ export TERMINAL=alacritty
 export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh-agent.socket"
 export EDITOR="nvim"
 
-[ -f "$HOME/.ghcup/env" ] && . "$HOME/.ghcup/env" # ghcup-env
+# ghcup (the AUR package does not create ~/.ghcup/env)
+export PATH="$HOME/.ghcup/bin:$HOME/.cabal/bin:$PATH"

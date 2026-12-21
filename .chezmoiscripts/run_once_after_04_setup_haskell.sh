@@ -9,5 +9,8 @@ ghcup install cabal recommended --set
 ghcup install hls recommended --set
 
 cabal update
-cabal install --overwrite-policy=always hoogle fast-tags
+cabal install --overwrite-policy=always \
+    hoogle \
+    fast-tags \
+    cabal-gild
 hoogle generate
